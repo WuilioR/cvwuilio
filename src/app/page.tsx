@@ -14,6 +14,9 @@ export default function Home() {
       </div>
       <ProjectsGrid />
       <Contact />
+      <footer className="py-12 text-center text-sm text-[#5f6368]/60">
+        <p className="font-medium">© {new Date().getFullYear()} Wuilio Rivero. Built with Next.js</p>
+      </footer>
     </main>
   );
 }

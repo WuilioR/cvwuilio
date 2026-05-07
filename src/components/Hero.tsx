@@ -1,12 +1,23 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 
 export default function Hero() {
     const name = "Wuilio Rivero";
     const [displayName, setDisplayName] = useState("");
     const [complete, setComplete] = useState(false);
+
+    const floatingDots = useMemo(() => {
+        return Array.from({ length: 20 }, (_, i) => ({
+            id: i,
+            x: Math.random() * 100,
+            y: Math.random() * 100,
+            size: Math.random() * 4 + 2,
+            duration: Math.random() * 10 + 15,
+            delay: Math.random() * 5,
+        }));
+    }, []);
 
     useEffect(() => {
         let i = 0;
@@ -58,6 +69,30 @@ export default function Hero() {
                     </motion.div>
                 )}
             </div>
+
+            {/* Floating dots */}
+            {floatingDots.map((dot) => (
+                <motion.div
+                    key={dot.id}
+                    className="absolute rounded-full bg-[#1a73e8]/20 -z-10"
+                    style={{
+                        left: `${dot.x}%`,
+                        top: `${dot.y}%`,
+                        width: dot.size,
+                        height: dot.size,
+                    }}
+                    animate={{
+                        y: [0, -20, 0],
+                        opacity: [0.3, 0.6, 0.3],
+                    }}
+                    transition={{
+                        duration: dot.duration,
+                        repeat: Infinity,
+                        delay: dot.delay,
+                        ease: "easeInOut",
+                    }}
+                />
+            ))}
 
             {/* Background radial glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/3 rounded-full blur-[120px] -z-10" />

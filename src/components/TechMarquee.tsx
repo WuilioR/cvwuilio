@@ -6,11 +6,16 @@ import { motion } from "framer-motion";
 const technologies = [
     { name: "Go", symbol: "Go" },
     { name: "Next.js", symbol: "Next" },
+    { name: "TypeScript", symbol: "TS" },
     { name: "C++", symbol: "C++" },
+    { name: "PostgreSQL", symbol: "PG" },
     { name: "Framer Motion", symbol: "FM" },
     { name: "GSAP", symbol: "G" },
     { name: "React", symbol: "R" },
     { name: "Tailwind", symbol: "TW" },
+    { name: "Prisma", symbol: "Pr" },
+    { name: "Node.js", symbol: "Node" },
+    { name: "Python", symbol: "Py" },
 ];
 
 export default function TechMarquee() {

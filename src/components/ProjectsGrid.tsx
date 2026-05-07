@@ -9,6 +9,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
     {
+        title: "Hogarín",
+        description: "A comprehensive household financial management app that streamlines expense tracking, automatic bill splitting, and collective savings pools. Real-time balance updates with a clean, intuitive interface.",
+        tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
+        url: "https://hogarin.vercel.app/",
+        displayUrl: "hogarin.vercel.app"
+    },
+    {
         title: "FastURL",
         description: "A high-performance URL shortener built to handle massive traffic with precision. Featuring real-time analytics and a premium management dashboard.",
         tech: ["Go", "Supabase", "Next.js", "TypeScript"],
@@ -36,6 +43,18 @@ export default function ProjectsGrid() {
 
     useLayoutEffect(() => {
         const ctx = gsap.context(() => {
+            // Section title animation
+            gsap.from(".projects-title", {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".projects-title",
+                    start: "top 80%",
+                },
+            });
+
             const projectItems = gsap.utils.toArray(".project-item");
 
             projectItems.forEach((item: any) => {
@@ -73,6 +92,15 @@ export default function ProjectsGrid() {
 
     return (
         <section id="projects" ref={containerRef} className="w-full py-32 space-y-64 px-6 lg:px-24 overflow-hidden flex flex-col items-center">
+            <motion.h2
+                className="projects-title text-5xl md:text-7xl font-semibold text-[#202124] tracking-tight"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+            >
+                Selected <span className="text-[#1a73e8]">Projects</span>
+            </motion.h2>
             {projects.map((project, idx) => (
                 <div key={project.title} className="project-item max-w-[1400px] w-full grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] items-center gap-16 lg:gap-32 min-h-[60vh]">
                     {/* Left: Info */}
@@ -137,6 +165,17 @@ export default function ProjectsGrid() {
 
                                 {/* Visual representation */}
                                 <div className="h-full bg-white relative overflow-hidden">
+                                    {project.title === "Hogarín" && (
+                                        <div className="absolute inset-0 bg-[#f8f9fa] group-hover:scale-105 transition-transform duration-700">
+                                            <img
+                                                src="/previews/hogarin.png"
+                                                alt="Hogarín Preview"
+                                                className="w-full h-full object-cover object-top"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-[#f8f9fa]/20 to-transparent" />
+                                        </div>
+                                    )}
+
                                     {project.title === "FastURL" && (
                                         <div className="absolute inset-0 bg-[#f8f9fa] group-hover:scale-105 transition-transform duration-700">
                                             <img

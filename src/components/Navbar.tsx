@@ -33,6 +33,9 @@ export default function Navbar() {
                 <a href="#projects" className="text-[15px] font-medium text-[#3c4043] hover:text-accent transition-colors whitespace-nowrap">
                     Projects
                 </a>
+                <a href="#contact" className="text-[15px] font-medium text-[#3c4043] hover:text-accent transition-colors whitespace-nowrap">
+                    Contact
+                </a>
             </motion.nav>
         </AnimatePresence>
     );
